@@ -1,0 +1,64 @@
+/* ...existing code... */
+:root{
+  --bg1:#030417;
+  --bg2:#06102a;
+  --accent:#7ee3e3;
+  --muted:#9aa7bf;
+  --card:#0b1a2b;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  color:#e6f0ff; background: radial-gradient(ellipse at center, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.00) 35%), linear-gradient(180deg,var(--bg1),var(--bg2));
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+  background-attachment: fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 50% 80%, rgba(255,255,255,0.5) 50%, transparent 51%);
+  opacity:0.9; mix-blend-mode: screen;
+}
+.container{max-width:900px;margin:0 auto;padding:28px}
+.site-header{padding:12px 0;text-align:center;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:700;letter-spacing:0.6px;color:var(--accent)}
+.nav{display:flex;gap:10px}
+.nav-link{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px}
+.nav-link[href$="index.html"]{font-weight:600}
+.hero{
+  background: linear-gradient(180deg, rgba(125,211,252,0.03), transparent);
+  border-radius:14px; padding:28px; margin:14px 0 28px; box-shadow: 0 8px 40px rgba(2,6,23,0.6);
+  display:flex;gap:20px;align-items:center;flex-direction:column;
+}
+.title{font-size:28px;margin:0 0 6px}
+.subtitle{color:var(--muted);margin:0 0 12px}
+.cta{background:transparent;border:1px solid rgba(126,227,227,0.12);color:var(--accent);padding:8px 12px;border-radius:10px;text-decoration:none}
+section{margin-bottom:28px}
+h2{margin:0 0 10px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+p.muted{color:var(--muted);margin:6px 0 0}
+.planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.planet{padding:12px;border-radius:10px;background:var(--card);text-align:center}
+.planet svg{width:88px;height:88px;display:block;margin:0 auto 8px}
+.galaxies{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+.galaxy{min-width:220px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.06));border:1px solid rgba(255,255,255,0.03)}
+.solar-wrap{display:flex;flex-direction:column;gap:12px;align-items:center;padding-top:10px}
+.orbits{width:100%;max-width:720px;height:300px;background:transparent;position:relative}
+.orbit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,0.06)}
+.sun{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff7c2, #ffb84d);box-shadow:0 0 24px rgba(255,184,77,0.45)}
+.planet-dot{position:absolute; width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(126,227,227,0.18)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.legend span{background:var(--glass);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted)}
+.site-footer{padding:18px 0;color:var(--muted);text-align:center;font-size:13px}
+.contact-form input, .contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.01);color:inherit}
+button.cta{cursor:pointer}
+@media (max-width:560px){
+  .title{font-size:22px}
+  .orbits{height:260px}
+  .site-header{flex-direction:column;align-items:start}
+}
+/* ...existing code... */

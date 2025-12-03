@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bumi — ExoQuest</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .planet-row{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .planet-image{flex:0 0 56%;max-width:720px}
+    .planet-image svg{width:100%;height:auto;display:block;border-radius:8px}
+    .planet-text{flex:1;min-width:260px}
+    @media (max-width:840px){
+      .planet-row{flex-direction:column-reverse;gap:14px}
+      .planet-image{flex:0 0 100%;max-width:100%}
+      .planet-text{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="container site-header">
+    <div class="brand">ExoQuest</div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="about.html" class="nav-link">Tentang</a>
+      <a href="contact.html" class="nav-link">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Bumi</h1>
+
+      <div class="planet-row">
+        <div class="planet-image" aria-hidden="true">
+          <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Bumi">
+            <!-- large embedded image; pastikan file 'bumi.JPEG' berada di folder yang sama -->
+            <image href="bumi.JPEG" x="20" y="20" width="760" height="480" preserveAspectRatio="xMidYMid slice"/>
+            <rect x="20" y="20" width="760" height="480" fill="none" stroke="rgba(255,255,255,0.04)" rx="8"/>
+          </svg>
+        </div>
+
+        <div class="planet-text">
+          <p class="muted">Bumi adalah planet biru yang mendukung kehidupan berkat air cair dan atmosfer kaya nitrogen serta oksigen. Kondisi ini memungkinkan keanekaragaman hayati dan iklim yang kompleks.</p>
+          <p class="muted">Bumi memiliki satu satelit alami, Bulan, serta medan magnet yang melindungi permukaan dari radiasi kosmik. Aktivitas geologi dan siklus air membentuk permukaan dan iklim planet.</p>
+          <p class="muted" style="margin-top:12px"><a href="index.html" class="cta">Kembali ke Beranda</a></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">© ExoQuest — Zahidah XIIC SAINTEK by VS CODE</footer>
+</body>
+</html>

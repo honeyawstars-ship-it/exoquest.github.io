@@ -1,0 +1,282 @@
+<!--
+Simple single-file website (Home / About / Contact) - "index.html"
+Cara pakai: simpan file ini sebagai index.html lalu buka di browser.
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tema Luar Angkasa — MyChem Space</title>
+  <meta name="description" content="Website tema luar angkasa: judul, subtema, planet, galaksi, dan sistem tata surya" />
+  <style>
+    :root{
+      --bg1:#030417;
+      --bg2:#06102a;
+      --accent:#7ee3e3;
+      --muted:#9aa7bf;
+      --card:#0b1a2b;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      color:#e6f0ff; background: radial-gradient(ellipse at center, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.00) 35%), linear-gradient(180deg,var(--bg1),var(--bg2));
+      -webkit-font-smoothing:antialiased; min-height:100vh;
+      background-attachment: fixed;
+    }
+
+    /* simple starfield */
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.9) 50%, transparent 51%),
+        radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.7) 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,0.6) 50%, transparent 51%),
+        radial-gradient(1px 1px at 50% 80%, rgba(255,255,255,0.5) 50%, transparent 51%);
+      opacity:0.9;
+      mix-blend-mode: screen;
+    }
+
+    .container{max-width:900px;margin:0 auto;padding:28px}
+    header{padding:12px 0;text-align:center}
+    .brand{font-size:22px;font-weight:700;letter-spacing:0.6px;color:var(--accent)}
+    .hero{
+      background: linear-gradient(180deg, rgba(125,211,252,0.03), transparent);
+      border-radius:14px; padding:28px; margin:14px 0 28px; box-shadow: 0 8px 40px rgba(2,6,23,0.6);
+      display:flex;gap:20px;align-items:center;flex-direction:column;
+    }
+    .title{font-size:28px;margin:0 0 6px}
+    .subtitle{color:var(--muted);margin:0 0 12px}
+    .cta{background:transparent;border:1px solid rgba(126,227,227,0.12);color:var(--accent);padding:8px 12px;border-radius:10px;text-decoration:none}
+
+    section{margin-bottom:28px}
+    h2{margin:0 0 10px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    p.muted{color:var(--muted);margin:6px 0 0}
+
+    /* Planet grid */
+    .planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+    .planet{padding:12px;border-radius:10px;background:var(--card);text-align:center}
+    .planet svg{width:88px;height:88px;display:block;margin:0 auto 8px}
+
+    /* Galaksi */
+    .galaxies{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+    .galaxy{min-width:220px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.06));border:1px solid rgba(255,255,255,0.03)}
+
+    /* Tata surya diagram */
+    .solar-wrap{display:flex;flex-direction:column;gap:12px;align-items:center;padding-top:10px}
+    .orbits{width:100%;max-width:720px;height:300px;background:transparent;position:relative}
+    .orbit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,0.06)}
+    .sun{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff7c2, #ffb84d);box-shadow:0 0 24px rgba(255,184,77,0.45)}
+    .planet-dot{position:absolute; width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(126,227,227,0.18)}
+    .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+    .legend span{background:var(--glass);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted)}
+
+    footer{padding:18px 0;color:var(--muted);text-align:center;font-size:13px}
+
+    @media (max-width:560px){
+      .title{font-size:22px}
+      .orbits{height:260px}
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand">MyChem Space — Eksplorasi Luar Angkasa</div>
+  </header>
+
+  <main class="container">
+    <!-- Judul -->
+    <section class="hero card" aria-labelledby="judul">
+      <h1 id="judul" class="title">Menyelami Alam Semesta</h1>
+      <p class="subtitle">Panduan singkat: subtema, koleksi planet, galaksi, dan diagram sistem tata surya.</p>
+      <a class="cta" href="#planets">Lihat Planet ↓</a>
+    </section>
+
+    <!-- Subtema -->
+    <section id="subtema">
+      <div class="card">
+        <h2>Subtema</h2>
+        <p class="muted">Tema ini berfokus pada struktur kosmos: planet-planet, berbagai tipe galaksi, dan cara kerja tata surya. Cocok untuk presentasi, bahan ajar, atau portofolio proyek astronomi sederhana.</p>
+      </div>
+    </section>
+
+    <!-- Planet -->
+    <section id="planets">
+      <div class="card">
+        <h2>Planet</h2>
+        <p class="muted">Contoh planet dengan ilustrasi sederhana (SVG). Ganti atau tambahkan gambar jika punya foto nyata.</p>
+
+        <div class="planets" aria-label="Daftar planet">
+          <!-- Planet: Merkurius -->
+          <div class="planet" role="article" aria-labelledby="merk">
+            <svg viewBox="0 0 100 100" role="img" aria-labelledby="merk">
+              <title id="merk">Merkurius</title>
+              <defs>
+                <radialGradient id="g1"><stop offset="0%" stop-color="#f2f2f2"/><stop offset="100%" stop-color="#cfcfcf"/></radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="40" fill="url(#g1)"/>
+            </svg>
+            <strong>Merkurius</strong>
+            <div class="muted">Planet terkecil, dekat Matahari.</div>
+          </div>
+
+          <!-- Venus -->
+          <div class="planet" role="article" aria-labelledby="ven">
+            <svg viewBox="0 0 100 100" role="img" aria-labelledby="ven">
+              <title id="ven">Venus</title>
+              <defs>
+                <radialGradient id="g2"><stop offset="0%" stop-color="#ffe5b4"/><stop offset="100%" stop-color="#d99a5a"/></radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="40" fill="url(#g2)"/>
+            </svg>
+            <strong>Venus</strong>
+            <div class="muted">Atmosfer tebal dan panas ekstrem.</div>
+          </div>
+
+          <!-- Bumi -->
+          <div class="planet" role="article" aria-labelledby="bum">
+            <svg viewBox="0 0 100 100" role="img" aria-labelledby="bum">
+              <title id="bum">Bumi</title>
+              <defs>
+                <linearGradient id="ocean" x1="0" x2="1"><stop offset="0" stop-color="#2b9cff"/><stop offset="1" stop-color="#0066cc"/></linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="40" fill="#7dd3fc"/>
+              <path d="M20 55c10-12 25-8 38-12 10-3 16-12 26-8" fill="none" stroke="#0b6bff" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="60" cy="40" r="8" fill="#065f46"/>
+            </svg>
+            <strong>Bumi</strong>
+            <div class="muted">Rumah kita — satu-satunya yang diketahui berpenghuni.</div>
+          </div>
+
+          <!-- Mars -->
+          <div class="planet" role="article" aria-labelledby="mar">
+            <svg viewBox="0 0 100 100" role="img" aria-labelledby="mar">
+              <title id="mar">Mars</title>
+              <circle cx="50" cy="50" r="40" fill="#d4633b"/>
+              <circle cx="70" cy="35" r="6" fill="#b84b2f" opacity="0.9"/>
+            </svg>
+            <strong>Mars</strong>
+            <div class="muted">Planet merah, subjek eksplorasi robotik.</div>
+          </div>
+
+          <!-- Jupiter -->
+          <div class="planet" role="article" aria-labelledby="jup">
+            <svg viewBox="0 0 100 100" role="img" aria-labelledby="jup">
+              <title id="jup">Jupiter</title>
+              <defs>
+                <linearGradient id="g5" x1="0" x2="1"><stop offset="0" stop-color="#f5d1a1"/><stop offset="1" stop-color="#b97a40"/></linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="40" fill="url(#g5)"/>
+              <ellipse cx="60" cy="58" rx="10" ry="6" fill="#7b3f2b" opacity="0.7"/>
+            </svg>
+            <strong>Jupiter</strong>
+            <div class="muted">Raksasa gas dengan bintik merah besar.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galaksi -->
+    <section id="galaksi">
+      <div class="card">
+        <h2>Galaksi</h2>
+        <p class="muted">Jenis-jenis galaksi: spiral, elips, dan tak teratur. Ilustrasi sederhana di bawah.</p>
+
+        <div class="galaxies" role="list" aria-label="Contoh galaksi">
+          <div class="galaxy" role="listitem">
+            <svg viewBox="0 0 200 120" width="100%" height="120" aria-hidden="true">
+              <!-- Spiral galaxy -->
+              <defs><linearGradient id="gl1" x1="0" x2="1"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#ffd1a6"/></linearGradient></defs>
+              <rect width="100%" height="100%" fill="transparent"/>
+              <g transform="translate(100,60)">
+                <path d="M0 0 C20 -10, 40 -20, 60 -10" stroke="#ffe4b5" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>
+                <path d="M0 0 C-30 -5, -60 -15, -85 -5" stroke="#ffd8b0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <circle r="6" fill="#fff9c8"/>
+                <circle cx="30" cy="-10" r="3" fill="#fff9c8"/>
+                <circle cx="-28" cy="-8" r="2.2" fill="#fff9c8"/>
+              </g>
+            </svg>
+            <strong>Galaksi Spiral</strong>
+            <div class="muted">Contoh: Bima Sakti — disk berputar dengan lengan spiral.</div>
+          </div>
+
+          <div class="galaxy" role="listitem">
+            <svg viewBox="0 0 200 120" width="100%" height="120" aria-hidden="true">
+              <!-- Elliptical galaxy -->
+              <rect width="100%" height="100%" fill="transparent"/>
+              <g transform="translate(100,60)">
+                <ellipse rx="70" ry="30" fill="rgba(255,255,255,0.06)"/>
+                <ellipse rx="50" ry="18" fill="rgba(255,255,255,0.03)"/>
+                <circle cx="-10" cy="-6" r="2.4" fill="#fff7e6"/>
+                <circle cx="20" cy="8" r="3" fill="#fff7e6"/>
+              </g>
+            </svg>
+            <strong>Galaksi Elips</strong>
+            <div class="muted">Bentuk oval, banyak bintang tua, sedikit gas.</div>
+          </div>
+
+          <div class="galaxy" role="listitem">
+            <svg viewBox="0 0 200 120" width="100%" height="120" aria-hidden="true">
+              <!-- Irregular galaxy -->
+              <rect width="100%" height="100%" fill="transparent"/>
+              <g transform="translate(100,60)">
+                <path d="M-60 -10 C-30 -30, -10 -20, 10 -30 C40 -40, 70 -20, 60 0 C40 20, 10 10, -10 30 C-40 50, -70 30, -60 -10" fill="rgba(255,255,255,0.06)"/>
+                <circle cx="-20" cy="0" r="2.6" fill="#fff6d8"/>
+                <circle cx="25" cy="-6" r="2.2" fill="#fff6d8"/>
+              </g>
+            </svg>
+            <strong>Galaksi Tak Teratur</strong>
+            <div class="muted">Bentuk tidak beraturan, sering hasil interaksi/bergabung.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sistem Tata Surya -->
+    <section id="tatasurya">
+      <div class="card">
+        <h2>Sistem Tata Surya (diagram sederhana)</h2>
+        <p class="muted">Diagram di bawah menunjukkan Matahari dan orbit planet (posisi tidak skala). Gunakan sebagai ilustrasi konsep.</p>
+
+        <div class="solar-wrap">
+          <div class="orbits" role="img" aria-label="Diagram tata surya">
+            <!-- orbits -->
+            <div class="orbit" style="width:80%;height:80%"></div>
+            <div class="orbit" style="width:64%;height:64%"></div>
+            <div class="orbit" style="width:48%;height:48%"></div>
+            <div class="orbit" style="width:36%;height:36%"></div>
+            <div class="orbit" style="width:26%;height:26%"></div>
+
+            <!-- sun -->
+            <div class="sun" title="Matahari"></div>
+
+            <!-- planet dots (absolute positions approximated on orbits) -->
+            <div class="planet-dot" style="left:50%; top:18%; transform:translate(-50%, -50%);" title="Merkurius"></div>
+            <div class="planet-dot" style="left:68%; top:50%; transform:translate(-50%, -50%); width:14px;height:14px;background:#ffd27a;" title="Venus"></div>
+            <div class="planet-dot" style="left:50%; top:82%; transform:translate(-50%, -50%); background:#7dd3fc;" title="Bumi"></div>
+            <div class="planet-dot" style="left:32%; top:50%; transform:translate(-50%, -50%); background:#d4633b;" title="Mars"></div>
+            <div class="planet-dot" style="left:84%; top:55%; transform:translate(-50%, -50%); width:18px;height:18px;background:#f5d1a1;" title="Jupiter"></div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span>☼ Matahari</span>
+            <span>• Merkurius</span>
+            <span>• Venus</span>
+            <span>• Bumi</span>
+            <span>• Mars</span>
+            <span>• Jupiter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © MyChem Space — Template luar angkasa sederhana. Ganti ilustrasi SVG dengan foto jika diperlukan.
+  </footer>
+
+</body>
+</html>

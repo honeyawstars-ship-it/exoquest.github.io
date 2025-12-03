@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Venus — ExoQuest</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* layout sama seperti halaman Merkurius: gambar besar kiri, teks kanan */
+    .planet-row{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .planet-image{flex:0 0 48%;max-width:560px}
+    .planet-image svg{width:100%;height:auto;display:block;border-radius:8px}
+    .planet-text{flex:1;min-width:260px}
+    @media (max-width:840px){
+      .planet-row{flex-direction:column-reverse;gap:14px}
+      .planet-image{flex:0 0 100%;max-width:680px}
+      .planet-text{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="container site-header">
+    <div class="brand">ExoQuest</div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="about.html" class="nav-link">Tentang</a>
+      <a href="contact.html" class="nav-link">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Venus</h1>
+
+      <div class="planet-row">
+        <!-- gambar diperbesar (gunakan file Sizzling Venus.JPEG di folder yang sama) -->
+        <div class="planet-image" aria-hidden="true">
+          <svg viewBox="0 0 540 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Venus">
+            <defs>
+              <!-- filter mencoba mengubah piksel putih/terang menjadi transparan -->
+              <filter id="removeWhiteVenus" x="-20%" y="-20%" width="140%" height="140%">
+                <feColorMatrix type="matrix" values="
+                  1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  -1 -1 -1 1 1"/>
+              </filter>
+            </defs>
+
+            <!-- Jika nama file berbeda, sesuaikan; spasi diperbolehkan pada href -->
+            <image href="Sizzling Venus.JPEG" x="40" y="20" width="460" height="340" preserveAspectRatio="xMidYMid slice" filter="url(#removeWhiteVenus)"/>
+            <rect x="40" y="20" width="460" height="340" fill="none" stroke="rgba(255,255,255,0.04)" rx="8"/>
+          </svg>
+        </div>
+
+        <!-- teks di sebelah kanan -->
+        <div class="planet-text">
+          <p class="muted">Venus sering terlihat sebagai benda yang sangat terang di langit malam. Venus adalah planet terpanas di tata surya dengan suhu permukaan rata‑rata sekitar 464 °C karena atmosfer tebal yang menimbulkan efek rumah kaca ekstrem.</p>
+          <p class="muted">Planet ini berotasi secara retrograde (arah rotasinya berlawanan dengan kebanyakan planet lain) dan permukaannya diselimuti awan asam sulfat yang tebal sehingga pengamatan permukaan memerlukan radar atau misi penjelajah khusus.</p>
+          <p class="muted" style="margin-top:12px"><a href="index.html" class="cta">Kembali ke Beranda</a></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">© ExoQuest — Zahidah XIIC SAINTEK by VS CODE</footer>
+</body>
+</html>

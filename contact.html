@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontak — ExoQuest</title>
+  <meta name="description" content="Halaman kontak" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container site-header">
+    <div class="brand">ExoQuest</div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="about.html" class="nav-link">Tentang</a>
+      <a href="contact.html" class="nav-link">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Kontak</h1>
+      <p class="muted">Isi formulir di bawah atau kirim email ke: <a href="mailto:info@example.com">info@example.com</a></p>
+
+      <form class="contact-form" action="mailto:info@example.com" method="post" enctype="text/plain">
+        <label>Nama<br><input type="text" name="nama" required></label><br><br>
+        <label>Email<br><input type="email" name="email" required></label><br><br>
+        <label>Pesan<br><textarea name="pesan" rows="6" required></textarea></label><br><br>
+        <button type="submit" class="cta">Kirim</button>
+      </form>
+    </section> 
+  </main>
+
+  <footer class="site-footer">
+    © ExoQuest — Kontak. Zahidah XIIC SAINTEK by VS CODE
+  </footer>
+</body>
+</html>

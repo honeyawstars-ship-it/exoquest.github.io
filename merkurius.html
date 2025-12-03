@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Merkurius — ExoQuest</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* layout untuk halaman planet: gambar besar di kiri, teks di kanan */
+    .planet-row{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .planet-image{flex:0 0 48%;max-width:560px}
+    .planet-image svg{width:100%;height:auto;display:block;border-radius:8px}
+    .planet-text{flex:1;min-width:260px}
+    @media (max-width:840px){
+      .planet-row{flex-direction:column-reverse;gap:14px}
+      .planet-image{flex:0 0 100%;max-width:680px}
+      .planet-text{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="container site-header">
+    <div class="brand">ExoQuest</div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="about.html" class="nav-link">Tentang</a>
+      <a href="contact.html" class="nav-link">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Merkurius</h1>
+
+      <div class="planet-row">
+        <!-- gambar diperbesar -->
+        <div class="planet-image" aria-hidden="true">
+          <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foto Merkurius">
+            <defs>
+              <!-- filter yang berupaya mengubah piksel putih menjadi transparan -->
+              <filter id="removeWhiteLarge" x="-20%" y="-20%" width="140%" height="140%">
+                <feColorMatrix type="matrix" values="
+                  1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  -1 -1 -1 1 1"/>
+              </filter>
+            </defs>
+
+            <!-- pastikan Mercury.jpeg berada di folder yang sama -->
+            <image href="Mercury.jpeg" x="30" y="20" width="400" height="300" preserveAspectRatio="xMidYMid slice" filter="url(#removeWhiteLarge)"/>
+            <rect x="30" y="20" width="400" height="300" fill="none" stroke="rgba(255,255,255,0.04)" rx="8"/>
+          </svg>
+        </div>
+
+        <!-- teks di sebelah kanan -->
+        <div class="planet-text">
+          <p class="muted">Merkurius adalah planet terkecil dan terdekat dengan Matahari. Hampir tidak memiliki atmosfer sehingga permukaannya penuh kawah dan mengalami fluktuasi suhu ekstrem — sangat panas di siang hari dan sangat dingin di malam hari.</p>
+          <p class="muted">Satu hari di Merkurius lebih panjang dari satu tahunnya; periode revolusinya sekitar 88 hari Bumi.</p>
+          <p class="muted">Merkurius memiliki permukaan berbatu dengan banyak kawah akibat tumbukan. Tidak ada satelit alami yang diketahui mengorbitnya.</p>
+          <p style="margin-top:12px"><a href="index.html" class="cta">Kembali ke Beranda</a></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">© ExoQuest — Zahidah XIIC SAINTEK by VS CODE</footer>
+</body>
+</html>

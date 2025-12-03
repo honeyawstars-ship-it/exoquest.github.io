@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beranda — ExoQuest</title>
+  <meta name="description" content="Beranda tema luar angkasa" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container site-header">
+    <div class="brand">ExoQuest — Eksplorasi Luar Angkasa</div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="about.html" class="nav-link">Tentang</a>
+      <a href="contact.html" class="nav-link">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero card" aria-labelledby="judul">
+      <h1 id="judul" class="title">Menyelami Alam Semesta</h1>
+      <p class="subtitle">Panduan singkat: subtema, koleksi planet, galaksi, dan diagram sistem tata surya.</p>
+      <a class="cta" href="about.html">Pelajari Lebih Lanjut ↓</a>
+    </section>
+
+    <!-- Video tersemat -->
+    <section id="video" class="card" aria-labelledby="video-title">
+      <h2 id="video-title">Tonton: Video Pendukung</h2>
+      <p class="muted">Sumber video: <a href="https://youtu.be/twFwJg54eHs?si=fD9AGvJEFnRlsGR6" target="_blank" rel="noopener noreferrer">https://youtu.be/twFwJg54eHs?si=fD9AGvJEFnRlsGR6</a></p>
+
+      <!-- responsive embed -->
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-top:12px">
+        <iframe
+          src="https://www.youtube.com/embed/twFwJg54eHs"
+          title="YouTube video"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          style="position:absolute;top:0;left:0;width:100%;height:100%;">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Penjelasan Angkasa -->
+    <section id="penjelasan">
+      <div class="card">
+        <h2>Penjelasan Singkat tentang Angkasa</h2>
+        <p class="muted">
+          Angkasa (alam semesta) adalah ruang yang luas yang berisi semua materi dan energi — bintang, planet, debu, gas, dan galaksi. Skala angkasa sangat besar: jarak antar bintang diukur dalam tahun cahaya.
+        </p>
+        <p class="muted">Komponen utama yang sering dibahas:</p>
+        <ul class="muted" style="margin:8px 0 0;line-height:1.5">
+          <li><strong>Bintang:</strong> Bola gas panas yang memancarkan cahaya (contoh: Matahari).</li>
+          <li><strong>Planet:</strong> Benda yang mengorbit bintang; beberapa memiliki atmosfer, satelit, atau permukaan beragam.</li>
+          <li><strong>Galaksi:</strong> Kumpulan besar bintang, gas, dan debu yang membentuk struktur seperti spiral atau elips.</li>
+          <li><strong>Ruang antar bintang:</strong> Hampir vakum, tetapi mengandung partikel, medan magnet, dan radiasi.</li>
+        </ul>
+        <p class="muted" style="margin-top:10px">Penelitian dan eksplorasi angkasa menggunakan teleskop, wahana antariksa, serta misi robotik — semuanya membantu memahami asal-usul, evolusi, dan kemungkinan adanya kehidupan di luar Bumi.</p>
+      </div>
+    </section>
+
+    <!-- ILUSTRASI PLANET LENGKAP -->
+    <section id="ilustrasi-planet">
+      <div class="card">
+        <h2>Ilustrasi Planet Lengkap</h2>
+        <p class="muted">Klik gambar atau tombol untuk membuka halaman detail planet.</p>
+
+        <div class="planets" aria-label="Ilustrasi lengkap planet">
+          <div class="planet" role="article">
+            <a href="merkurius.html" class="planet-link" title="Merkurius">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#cfcfcf"/></svg>
+              <div><strong>Merkurius</strong></div>
+            </a>
+            <div class="muted">Planet terkecil, dekat Matahari.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="venus.html" class="planet-link" title="Venus">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#ffd1a6"/></svg>
+              <div><strong>Venus</strong></div>
+            </a>
+            <div class="muted">Permukaan panas & atmosfer tebal.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="bumi.html" class="planet-link" title="Bumi">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#7dd3fc"/><path d="M20 55c10-12 25-8 38-12 10-3 16-12 26-8" fill="none" stroke="#0b6bff" stroke-width="4" stroke-linecap="round"/></svg>
+              <div><strong>Bumi</strong></div>
+            </a>
+            <div class="muted">Satu-satunya planet yang diketahui berpenghuni.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="mars.html" class="planet-link" title="Mars">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#d4633b"/></svg>
+              <div><strong>Mars</strong></div>
+            </a>
+            <div class="muted">Planet merah; eksplorasi robotik aktif.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="jupiter.html" class="planet-link" title="Jupiter">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><defs><linearGradient id="g-jup" x1="0" x2="1"><stop offset="0" stop-color="#f5d1a1"/><stop offset="1" stop-color="#b97a40"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="url(#g-jup)"/></svg>
+              <div><strong>Jupiter</strong></div>
+            </a>
+            <div class="muted">Raksasa gas dengan Bintik Merah Besar.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="saturnus.html" class="planet-link" title="Saturnus">
+              <svg viewBox="0 0 140 100" role="img" aria-hidden="true"><circle cx="70" cy="50" r="30" fill="#f1d7b0"/><ellipse cx="70" cy="62" rx="58" ry="12" fill="rgba(255,215,150,0.5)"/></svg>
+              <div><strong>Saturnus</strong></div>
+            </a>
+            <div class="muted">Terkenal dengan cincin spektakuler.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="uranus.html" class="planet-link" title="Uranus">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#8fd3d6"/></svg>
+              <div><strong>Uranus</strong></div>
+            </a>
+            <div class="muted">Raksasa es dengan sumbu miring ekstrem.</div>
+          </div>
+
+          <div class="planet" role="article">
+            <a href="neptunus.html" class="planet-link" title="Neptunus">
+              <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#3aa0d6"/></svg>
+              <div><strong>Neptunus</strong></div>
+            </a>
+            <div class="muted">Planet terjauh (raksasa es) dengan angin kencang.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tatasurya">
+      <div class="card">
+        <h2>Sistem Tata Surya (ilustrasi)</h2>
+        <p class="muted">Diagram singkat sebagai ilustrasi konsep.</p>
+        <div class="solar-wrap">
+          <div class="orbits" role="img" aria-label="Diagram tata surya">
+            <div class="orbit" style="width:80%;height:80%"></div>
+            <div class="orbit" style="width:64%;height:64%"></div>
+            <div class="orbit" style="width:48%;height:48%"></div>
+            <div class="orbit" style="width:36%;height:36%"></div>
+            <div class="orbit" style="width:26%;height:26%"></div>
+            <div class="sun" title="Matahari"></div>
+            <div class="planet-dot" style="left:50%; top:18%; transform:translate(-50%, -50%);" title="Merkurius"></div>
+            <div class="planet-dot" style="left:68%; top:50%; transform:translate(-50%, -50%); width:14px;height:14px;background:#ffd27a;" title="Venus"></div>
+            <div class="planet-dot" style="left:50%; top:82%; transform:translate(-50%, -50%); background:#7dd3fc;" title="Bumi"></div>
+            <div class="planet-dot" style="left:32%; top:50%; transform:translate(-50%, -50%); background:#d4633b;" title="Mars"></div>
+            <div class="planet-dot" style="left:84%; top:55%; transform:translate(-50%, -50%); width:18px;height:18px;background:#f5d1a1;" title="Jupiter"></div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span>☼ Matahari</span>
+            <span>• Merkurius</span>
+            <span>• Venus</span>
+            <span>• Bumi</span>
+            <span>• Mars</span>
+            <span>• Jupiter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    © ExoQuest — Template luar angkasa sederhana. Zahidah XIIC SAINTEK by VS CODE
+  </footer>
+</body>
+</html>
